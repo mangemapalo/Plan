@@ -1,1 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arakan Boys Secondary School | Digital Ecosystem & Axotol Proposal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #121212;
+            --bg-card: #181818;
+            --bg-hover: #222222;
+            --border-color: #2a2a2a;
+            --text-primary: #ffffff;
+            --text-secondary: #a3a3a3;
+            --text-muted: #737373;
+            --accent: #ffffff;
+            --accent-muted: #404040;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, .brand {
+            font-family: 'Space Grotesk', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .brand-badge {
+            background: var(--text-primary);
+            color: var(--bg-primary);
+            font-size: 0.75rem;
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        /* Layout Container */
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 5rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 6rem 0 5rem;
+        }
+
+        .meta-pill {
+            display: inline-block;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            padding: 0.35rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.75rem);
+            line-height: 1.1;
+            margin-bottom: 1.25rem;
+            max-width: 900px;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            max-width: 720px;
+            margin-bottom: 2.5rem;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 12px;
+        }
+
+        .meta-item span {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+        }
+
+        .meta-item strong {
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        /* Section Headers */
+        .section-header {
+            margin-bottom: 3rem;
+        }
+
+        .section-tag {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .section-header h2 {
+            font-size: 2.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            max-width: 680px;
+        }
+
+        /* Interactive Pillar Tabs */
+        .tabs-nav {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 0.85rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.25s ease;
+        }
+
+        .tab-btn:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        .tab-btn.active {
+            background: var(--text-primary);
+            color: var(--bg-primary);
+            border-color: var(--text-primary);
+        }
+
+        .tab-panel {
+            display: none;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2.5rem;
+            animation: fadeIn 0.35s ease;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .pillar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .pillar-badge {
+            border: 1px solid var(--border-color);
+            padding: 0.3rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .feature-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+
+        .feature-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.65rem;
+            color: var(--text-primary);
+        }
+
+        .feature-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Architecture Visual Diagram (SVG) */
+        .diagram-container {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-top: 3rem;
+            overflow-x: auto;
+        }
+
+        .diagram-title {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        /* Axotol Metrics */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 3rem;
+        }
+
+        .metric-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 1.75rem;
+            border-radius: 10px;
+        }
+
+        .metric-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-label {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .metric-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* Holiday Rollout Callout */
+        .callout-box {
+            background: linear-gradient(145deg, #181818, #101010);
+            border: 1px solid #383838;
+            border-left: 4px solid #ffffff;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 3rem;
+        }
+
+        .callout-box h3 {
+            font-size: 1.35rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .callout-box p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Roadmap Timeline */
+        .roadmap-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .phase-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1.75rem;
+            position: relative;
+        }
+
+        .phase-week {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--bg-primary);
+            background: var(--text-primary);
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+
+        .phase-card h4 {
+            font-size: 1.15rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .phase-card ul {
+            list-style: none;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .phase-card ul li {
+            margin-bottom: 0.5rem;
+            padding-left: 1rem;
+            position: relative;
+        }
+
+        .phase-card ul li::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: var(--text-muted);
+        }
+
+        /* Infrastructure & Resource Requirements */
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .resource-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .resource-panel h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .resource-list {
+            list-style: none;
+        }
+
+        .resource-list li {
+            margin-bottom: 1rem;
+            padding-left: 1.25rem;
+            position: relative;
+        }
+
+        .resource-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        .resource-list strong {
+            display: block;
+            font-size: 0.95rem;
+            margin-bottom: 0.15rem;
+        }
+
+        .resource-list span {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            display: block;
+        }
+
+        @media (max-width: 820px) {
+            .nav-links {
+                display: none;
+            }
+        }
+
+        /* Sign-off Footer */
+        footer {
+            padding: 4rem 0;
+            background: var(--bg-secondary);
+        }
+
+        .signoff-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .signoff-box {
+            border: 1px solid var(--border-color);
+            background: var(--bg-primary);
+            padding: 1.75rem;
+            border-radius: 10px;
+        }
+
+        .sig-line {
+            border-bottom: 1px dashed var(--text-muted);
+            height: 2.5rem;
+            margin-bottom: 0.75rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="brand">
+            <span>ABSS × CALIF LLC</span>
+            <span class="brand-badge">2026 PROPOSAL</span>
+        </div>
+        <div class="nav-links">
+            <a href="#ecosystem">3-Pillar Ecosystem</a>
+            <a href="#architecture">Architecture</a>
+            <a href="#axotol">Axotol Launch</a>
+            <a href="#roadmap">12-Week Roadmap</a>
+            <a href="#requirements">Infrastructure</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Hero -->
+        <header class="hero">
+            <div class="meta-pill">Digital Transformation &amp; Student Innovation Roadmap</div>
+            <h1>Modernising Arakan Boys Secondary School &amp; Launching Axotol</h1>
+            <p>A unified three-platform digital ecosystem engineered by CALIF LLC for school administration, teaching productivity, and student learning—paired with the commercial custom-domain launch of Axotol for holiday revision.</p>
+
+            <div class="meta-grid">
+                <div class="meta-item">
+                    <span>Submitted To</span>
+                    <strong>Lt. Col. C. Kanse (Headteacher)</strong>
+                </div>
+                <div class="meta-item">
+                    <span>Institution</span>
+                    <strong>Arakan Boys Secondary School</strong>
+                </div>
+                <div class="meta-item">
+                    <span>Prepared By</span>
+                    <strong>Mapalo Eldred Mange (Founder &amp; CEO, CALIF LLC)</strong>
+                </div>
+                <div class="meta-item">
+                    <span>Date</span>
+                    <strong>28 November 2026</strong>
+                </div>
+            </div>
+        </header>
+
+        <!-- Part 1: Three-Pillar Digital Ecosystem -->
+        <section id="ecosystem">
+            <div class="section-header">
+                <span class="section-tag">Part I — CALIF LLC Institutional Infrastructure</span>
+                <h2>The Three-Platform School Ecosystem</h2>
+                <p>Replacing a single static site with three dedicated, role-specific web portals engineered by CALIF LLC for prospective families, teaching staff, and learners.</p>
+            </div>
+
+            <div class="tabs-nav">
+                <button class="tab-btn active" onclick="switchTab(event, 'pillar1')">01. Public Landing &amp; Enrollment</button>
+                <button class="tab-btn" onclick="switchTab(event, 'pillar2')">02. Teacher Productivity System</button>
+                <button class="tab-btn" onclick="switchTab(event, 'pillar3')">03. Student Digital Hub</button>
+            </div>
+
+            <!-- Pillar 1 -->
+            <div id="pillar1" class="tab-panel active">
+                <div class="pillar-header">
+                    <div>
+                        <h3>Public Landing Page &amp; Online Enrollment Portal</h3>
+                        <p style="color: var(--text-secondary); font-size: 0.95rem;">The official public face of ABSS for parents, stakeholders, and prospective applicants.</p>
+                    </div>
+                    <span class="pillar-badge">Target: Parents, Partners &amp; General Public</span>
+                </div>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>Online Admissions &amp; Enrollment</h4>
+                        <p>Digital intake forms for Grade 8 &amp; 10 applicants with secure uploads for ECZ result slips, birth records, and automated tracking IDs.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>School Profile &amp; Staff Directory</h4>
+                        <p>Showcases ABSS history (est. 1976), school motto, leadership hierarchy, academic departments, and verified staff profiles.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Announcements &amp; Term Calendar</h4>
+                        <p>Live noticeboard for PTA circulars, ECZ exam timetables, opening/closing dates, and official administrative communications.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Inquiry &amp; Partnership Desk</h4>
+                        <p>Structured routing for parent questions, vendor negotiations, and alumni/partner collaborations directly to the relevant office.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pillar 2 -->
+            <div id="pillar2" class="tab-panel">
+                <div class="pillar-header">
+                    <div>
+                        <h3>Teacher Productivity &amp; Administrative Portal</h3>
+                        <p style="color: var(--text-secondary); font-size: 0.95rem;">Automated paperwork, digital registers, and cloud document storage built to save teaching hours.</p>
+                    </div>
+                    <span class="pillar-badge">Target: Headteacher, HODs &amp; Teaching Staff</span>
+                </div>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>Automated Document Generator</h4>
+                        <p>Instant generation and cloud archiving of standardized Schemes of Work, Lesson Plans, and end-of-term student academic reports.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Digital Attendance &amp; Punctuality Logs</h4>
+                        <p>Mobile-friendly daily class registers tracking how often pupils report for school, flagging chronic absenteeism automatically.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>ECZ Mark-Sheet &amp; Grade Engine</h4>
+                        <p>Centralized Continuous Assessment (CA) and exam mark entry with automated grading aligned to ECZ / GCE O-Level standards.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Teaching Aids &amp; Exam Timetabling</h4>
+                        <p>Shared departmental repository for past papers and teaching aids, plus a clash-free invigilation and room allocation planner.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pillar 3 -->
+            <div id="pillar3" class="tab-panel">
+                <div class="pillar-header">
+                    <div>
+                        <h3>Student Digital Hub &amp; Academic Portal</h3>
+                        <p style="color: var(--text-secondary); font-size: 0.95rem;">A daily academic companion giving learners instant access to results, books, and attendance records.</p>
+                    </div>
+                    <span class="pillar-badge">Target: All ABSS Learners</span>
+                </div>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>Results &amp; Performance Tracker</h4>
+                        <p>Authenticated student dashboard to securely view Continuous Assessment scores, terminal exam results, and subject progress.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Digital Library &amp; Revision Books</h4>
+                        <p>24/7 access to downloadable textbooks, revision pamphlets, and ECZ past papers across Sciences, Mathematics, and Humanities.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Digital Attendance Check-In</h4>
+                        <p>Transparent personal attendance logs allowing students and parents to verify daily school reporting records.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Clubs &amp; Campus Logistics</h4>
+                        <p>Hubs for JETS, Computer Science, Debate, and Math Clubs alongside daily meal menus and school transport updates.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visual SVG Diagram -->
+            <div class="diagram-container" id="architecture">
+                <div class="diagram-title">System Flow &amp; Security Architecture Diagram</div>
+                <svg viewBox="0 0 900 320" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#737373"/>
+                        </marker>
+                    </defs>
+
+                    <!-- Top Row: 3 Portals -->
+                    <rect x="40" y="20" width="240" height="75" rx="8" fill="#181818" stroke="#404040" stroke-width="1.5"/>
+                    <text x="160" y="52" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" text-anchor="middle">01. PUBLIC PORTAL</text>
+                    <text x="160" y="74" fill="#a3a3a3" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">News • Staff • Online Enrollment</text>
+
+                    <rect x="330" y="20" width="240" height="75" rx="8" fill="#181818" stroke="#404040" stroke-width="1.5"/>
+                    <text x="450" y="52" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" text-anchor="middle">02. TEACHER SYSTEM</text>
+                    <text x="450" y="74" fill="#a3a3a3" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">Schemes • Reports • Attendance</text>
+
+                    <rect x="620" y="20" width="240" height="75" rx="8" fill="#181818" stroke="#404040" stroke-width="1.5"/>
+                    <text x="740" y="52" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" text-anchor="middle">03. STUDENT HUB + AXOTOL</text>
+                    <text x="740" y="74" fill="#a3a3a3" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">Results • Books • Holiday Study</text>
+
+                    <!-- Arrows Down -->
+                    <line x1="160" y1="95" x2="160" y2="132" stroke="#737373" stroke-width="1.5" marker-end="url(#arrow)"/>
+                    <line x1="450" y1="95" x2="450" y2="132" stroke="#737373" stroke-width="1.5" marker-end="url(#arrow)"/>
+                    <line x1="740" y1="95" x2="740" y2="132" stroke="#737373" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+                    <!-- Middle Row: Security & Cloudflare -->
+                    <rect x="40" y="138" width="820" height="58" rx="8" fill="#121212" stroke="#ffffff" stroke-width="1"/>
+                    <text x="450" y="164" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" text-anchor="middle">SECURITY &amp; TRANSPORT LAYER (CLOUDFLARE DNS + TLS 1.3 ENCRYPTION)</text>
+                    <text x="450" y="182" fill="#a3a3a3" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">Role-Based Access Control (RBAC) • Low-Bandwidth 2G/3G Asset Caching • DDoS Protection</text>
+
+                    <!-- Arrow Down -->
+                    <line x1="450" y1="196" x2="450" y2="230" stroke="#737373" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+                    <!-- Bottom Row: Backend -->
+                    <rect x="140" y="236" width="620" height="64" rx="8" fill="#181818" stroke="#404040" stroke-width="1.5"/>
+                    <text x="450" y="264" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" text-anchor="middle">UNIFIED CLOUD DATABASE &amp; API ENGINE</text>
+                    <text x="450" y="284" fill="#a3a3a3" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">Node.js / Express API • Encrypted MySQL &amp; Firebase Storage • Automated Cloud Backups</text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Part 2: Axotol Commercialisation -->
+        <section id="axotol">
+            <div class="section-header">
+                <span class="section-tag">Part II — CALIF LLC Innovation &amp; Commercial Launch</span>
+                <h2>Axotol Platform Launch &amp; Holiday Rollout</h2>
+                <p>Developed and operated under CALIF LLC, Axotol is transitioning to a dedicated custom domain—launching commercially with Arakan Boys Secondary School as its flagship partner.</p>
+            </div>
+
+            <div class="callout-box">
+                <h3>December 2026 – January 2027 Holiday Study Initiative</h3>
+                <p>By featuring CALIF LLC's Axotol platform on the official ABSS Student Portal ahead of the December break, learners gain immediate access to AI-assisted revision, interactive flashcards, past papers, and career/bursary matching throughout the holiday period into January—keeping students academically engaged.</p>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-value">91%</div>
+                    <div class="metric-label">2G/3G Network Success</div>
+                    <div class="metric-desc">Proven reliability on low-bandwidth mobile connections across Lusaka.</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">97%</div>
+                    <div class="metric-label">School-Finder Engagement</div>
+                    <div class="metric-desc">Active student exploration of tertiary pathways and career matches.</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">68%</div>
+                    <div class="metric-label">7-Day User Retention</div>
+                    <div class="metric-desc">Validated during ABSS alpha testing with 54 students, 8 parents &amp; 5 teachers.</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">13.5 MB</div>
+                    <div class="metric-label">Ultra-Light Footprint</div>
+                    <div class="metric-desc">Accessible on entry-level smartphones and school ICT lab computers.</div>
+                </div>
+            </div>
+
+            <!-- Commercialisation 4-Pillar SVG Diagram -->
+            <div class="diagram-container">
+                <div class="diagram-title">CALIF LLC — Axotol Commercialisation &amp; Sustainability Model</div>
+                <svg viewBox="0 0 900 240" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="255" y="15" width="390" height="54" rx="8" fill="#ffffff"/>
+                    <text x="450" y="40" fill="#0a0a0a" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" text-anchor="middle">AXOTOL CUSTOM DOMAIN LAUNCH (CALIF LLC)</text>
+                    <text x="450" y="57" fill="#404040" font-family="Inter, sans-serif" font-size="11" font-weight="600" text-anchor="middle">ABSS Designated as Founding Pioneer Partner</text>
+
+                    <!-- Connectors -->
+                    <path d="M 450 69 L 450 95 M 120 95 L 780 95 M 120 95 L 120 120 M 340 95 L 340 120 M 560 95 L 560 120 M 780 95 L 780 120" stroke="#737373" stroke-width="1.5" fill="none"/>
+
+                    <!-- 4 Commercial Pillars -->
+                    <rect x="25" y="120" width="190" height="95" rx="8" fill="#181818" stroke="#404040"/>
+                    <text x="120" y="148" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" text-anchor="middle">01. B2B SaaS</text>
+                    <text x="120" y="170" fill="#a3a3a3" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">Analytics dashboards for</text>
+                    <text x="120" y="186" fill="#a3a3a3" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">colleges &amp; private schools</text>
+
+                    <rect x="245" y="120" width="190" height="95" rx="8" fill="#181818" stroke="#404040"/>
+                    <text x="340" y="148" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" text-anchor="middle">02. ICT Lab Licensing</text>
+                    <text x="340" y="170" fill="#a3a3a3" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">District &amp; zonal school</text>
+                    <text x="340" y="186" fill="#a3a3a3" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">ICT lab integration</text>
+
+                    <rect x="465" y="120" width="190" height="95" rx="8" fill="#181818" stroke="#404040"/>
+                    <text x="560" y="148" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" text-anchor="middle">03. Telecom Zero-Rating</text>
+                    <text x="560" y="170" fill="#a3a3a3" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">Airtel / MTN / Zamtel</text>
+                    <text x="560" y="186" fill="#a3a3a3" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">sponsored data bundles</text>
+
+                    <rect x="685" y="120" width="190" height="95" rx="8" fill="#181818" stroke="#404040"/>
+                    <text x="780" y="148" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" text-anchor="middle">04. Bursary Listings</text>
+                    <text x="780" y="170" fill="#a3a3a3" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">Verified tertiary &amp; sponsor</text>
+                    <text x="780" y="186" fill="#a3a3a3" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">scholarship placements</text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- 12-Week Implementation Roadmap -->
+        <section id="roadmap">
+            <div class="section-header">
+                <span class="section-tag">Execution Timeline</span>
+                <h2>12-Week Phased Rollout</h2>
+                <p>Structured deployment by CALIF LLC ensuring immediate holiday readiness for Axotol followed by full school-wide portal onboarding.</p>
+            </div>
+
+            <div class="roadmap-grid">
+                <div class="phase-card">
+                    <span class="phase-week">Weeks 1 – 3</span>
+                    <h4>Phase 1: Foundation</h4>
+                    <ul>
+                        <li>Register custom domains (arakanboys.edu.zm &amp; CALIF LLC's Axotol domain).</li>
+                        <li>Configure Cloudflare security &amp; cloud databases.</li>
+                        <li>Collect verified school history, staff lists &amp; schemes.</li>
+                    </ul>
+                </div>
+
+                <div class="phase-card">
+                    <span class="phase-week">Weeks 4 – 7</span>
+                    <h4>Phase 2: Public &amp; Axotol</h4>
+                    <ul>
+                        <li>Launch ABSS Public Landing &amp; Online Enrollment (CALIF LLC).</li>
+                        <li>Go live with Axotol custom domain for holiday revision.</li>
+                        <li>Install desktop shortcuts in ABSS Computer Labs.</li>
+                    </ul>
+                </div>
+
+                <div class="phase-card">
+                    <span class="phase-week">Weeks 8 – 10</span>
+                    <h4>Phase 3: Staff &amp; Students</h4>
+                    <ul>
+                        <li>Deploy Teacher Productivity &amp; Report Generator.</li>
+                        <li>Activate Student Digital Hub &amp; Results Portal.</li>
+                        <li>Conduct training workshops for HODs &amp; prefects.</li>
+                    </ul>
+                </div>
+
+                <div class="phase-card">
+                    <span class="phase-week">Weeks 11 – 12</span>
+                    <h4>Phase 4: Full Audit</h4>
+                    <ul>
+                        <li>Security &amp; low-bandwidth load stress-testing.</li>
+                        <li>Handover maintenance guides to ICT Department.</li>
+                        <li>Review holiday Axotol engagement metrics.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Institutional Resource & Infrastructure Requirements -->
+        <section id="requirements">
+            <div class="section-header">
+                <span class="section-tag">Operational Readiness</span>
+                <h2>Institutional Resource &amp; Infrastructure Requirements</h2>
+                <p>Core technical components and non-financial administrative support needed to deploy the ABSS Digital Ecosystem and launch Axotol under CALIF LLC.</p>
+            </div>
+
+            <div class="resource-grid">
+                <div class="resource-panel">
+                    <h3>Technical Infrastructure Components</h3>
+                    <ul class="resource-list">
+                        <li>
+                            <strong>ABSS Official Custom Domain</strong>
+                            <span>Official .edu.zm or .org.zm web domain registered via a ZICTA-accredited registrar.</span>
+                        </li>
+                        <li>
+                            <strong>Axotol Enterprise Domain &amp; DNS (CALIF LLC)</strong>
+                            <span>Dedicated production domain (axotol.co.zm / axotol.org) managed under Cloudflare DNS.</span>
+                        </li>
+                        <li>
+                            <strong>Cloud Server &amp; Database Hosting</strong>
+                            <span>Scalable cloud environment (Node.js / MySQL / Firebase) with 99.9% uptime SLA.</span>
+                        </li>
+                        <li>
+                            <strong>SSL Encryption &amp; Web Security</strong>
+                            <span>Enforced TLS 1.3 encryption and DDoS mitigation across all three school portals.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="resource-panel">
+                    <h3>Non-Financial Support from ABSS</h3>
+                    <ul class="resource-list">
+                        <li>
+                            <strong>Computer Laboratory Access</strong>
+                            <span>Scheduled access to the school computer lab for setup, configuration, and staff/student orientation.</span>
+                        </li>
+                        <li>
+                            <strong>Departmental Data Focal Points</strong>
+                            <span>Designation of HODs and administrators to provide verified school history, staff lists, and subject schemes.</span>
+                        </li>
+                        <li>
+                            <strong>Formal Administrative Endorsement</strong>
+                            <span>Headteacher authorization to deploy the ABSS Digital Ecosystem and feature Axotol as a flagship partner platform.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <h3>Administrative Review &amp; Authorization</h3>
+            <p style="color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.5rem;">Submitted for formal review by the Headteacher and School Management Board of Arakan Boys Secondary School.</p>
+            
+            <div class="signoff-grid">
+                <div class="signoff-box">
+                    <div class="sig-line"></div>
+                    <strong>Mapalo Eldred Mange</strong>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary);">Founder &amp; CEO, CALIF LLC | Founder &amp; Lead Developer, Axotol</p>
+                </div>
+                <div class="signoff-box">
+                    <div class="sig-line"></div>
+                    <strong>Lt. Col. C. Kanse</strong>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary);">Headteacher, Arakan Boys Secondary School</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function switchTab(event, panelId) {
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            const panels = document.querySelectorAll('.tab-panel');
+            panels.forEach(panel => panel.classList.remove('active'));
+
+            event.currentTarget.classList.add('active');
+            document.getElementById(panelId).classList.add('active');
+        }
+    </script>
+</body>
+</html>
 
